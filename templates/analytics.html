@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Retail Sales Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .metric {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+        .metric h3 {
+            margin: 0 0 5px 0;
+            color: #2c3e50;
+        }
+        .metric p {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+        .summary {
+            margin-top: 20px;
+        }
+        .summary-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px 10px 0;
+        }
+        .btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sales Analytics</h1>
+        
+        <div class="metric">
+            <h3>Total Revenue</h3>
+            <p>${{ "%.2f"|format(total_revenue) }}</p>
+        </div>
+        
+        <div class="metric">
+            <h3>Best Selling Product</h3>
+            <p>{{ best_product }}</p>
+        </div>
+        
+        <h2>Sales Summary</h2>
+        <div class="summary">
+            {% for item in summary %}
+                <div class="summary-item">{{ item }}</div>
+            {% endfor %}
+        </div>
+        
+        <a href="/" class="btn">Back to Home</a>
+        <a href="/chart" class="btn">View Charts</a>
+    </div>
+</body>
+</html>
